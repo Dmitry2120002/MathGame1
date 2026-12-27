@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+        content="width=device-width,
+        initial-scale=1.0">
+        <title>Математическая игра</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+        <link rel="preconnect" href="https://xvpjxovcixbxcwgekrxe.supabase.co" crossorigin>
+    </head>
+    <body>
+        <div id="login">
+            <h1>Вход</h1>
+            <p>Введи своё имя, чтобы играть и сохранять рекорд</p>
+            <input type="text" id="loginName" placeholder="Твоё имя" autocomplete="off" maxlength="20">
+            <button id="loginBtn">Войти</button>
+            <p id="loginError"></p>
+        </div>
+        <div id="menu" class="hidden">
+            <button id="logoutBtn">Сменить игрока</button>
+            <button id="settingsBtn" arial-label="Настройки">⚙</button>
+            <h1>Математическая игра</h1>
+            <p>Привет! <br>Реши как можно больше примеров.</p>
+            <button id="startBtn">Начать игру</button>
+            <p id="playerInfo">Привет</p>
+        </div>
+
+        <div id="settings" class="hidden">
+            <h1>Настройки</h1>
+            <p>Звуки игры</p>
+            <button id="soundToggleBtn">Звук: Вкл</button>
+            <button id="settingsBackBtn">Назад</button>
+        </div>
+
+        <div id="game" class="hidden">
+            <h1>Математическая игра</h1>
+            <p id="timer">Время: 60 сек</p>
+            <p id="example">7+5=?</p> 
+            <div class="controls">
+                <input type="number" id="answer"
+            placeholder="Твой ответ"
+                inputmode="numeric"
+                autocomplete="off">
+            <button id="checkBtn">Проверить</button>
+                </div>
+            <p id="message"></p>
+            <p>Счёт: <span id="score">0</span></p>
+            <button id="restartBtn">Начать заново</button>
+            <button id="menuBtn">В меню</button>
+        </div>
+        <script src="supabase.js"></script>
+        <script src="script.js"></script>
+     </body>
+</html>

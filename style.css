@@ -1,0 +1,255 @@
+.hidden {
+    display:none;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #d7ffe8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 16px;
+}
+#game,
+#menu,
+#settings {
+    background: white;
+    padding: 28px 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 100%;
+    max-width: 360px;
+}
+h1 {
+    font-size: 22px;
+    margin-top: 0;
+    color: #000000
+}
+#example {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 20px 0;
+    color: #000000
+}
+.controls {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+}
+#answer {
+    font-size: 20px;
+    padding: 10px 12px;
+    width: 130px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    text-align:center;
+    outline: none;
+    min-height: 48px;
+}
+#answer:focus {
+    border-color: #4a90e2;
+}
+#checkBtn{
+    font-size: 18px;
+    padding: 10px 20px;
+    background: #111dc9;
+    color: white;
+    border:none;
+    border-radius: 8px;
+    cursor: pointer;
+    min-height: 48px;
+    flex-shrink: 0;
+}
+@media (hover: hover){
+    #checkBtn:hover {
+        background: #0865bd;
+    }
+}
+#checkBtn:active{
+    background:#2c65a0;
+}
+#message {
+    min-height: 24px;
+    font-size:18px;
+    font-weight: bold;
+    margin: 16px 0 8px;
+}
+#score {
+    font-weight:bold;
+    color: #0400fa
+}
+@media (max-width: 360px) {
+    #game {
+        padding: 20px 16px;
+    }
+    .controls {
+        flex-direction: column;
+    }
+    #answer,
+    #checkBtn {
+        width:100%;
+    }
+}
+#timer {
+    font-size: 18px;
+    color: black;
+    margin: 8px 0;
+}
+#timer.timer-low {
+    color: #e74c3c;
+    font-weight: bold;
+}
+#answer:disabled,
+#checkBtn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+#restartBtn,
+#startBtn {
+    margin-top: 12px;
+    font-size: 16px;
+    padding: 10px 18px;
+    background : #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    min-height: 44px;
+}
+#restartBtn:active,
+#startBtn:active {
+    background: #208d4d
+}
+#menu p {
+    font-size: 18px;
+    line-height: 1.4;
+    color: #000000;
+    margin: 16px 0 24px;
+}
+#menuBtn {
+    margin-top: 12px;
+    margin-left: 8px;
+    font-size: 16px;
+    padding: 10px 18px;
+    background : #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    min-height: 44px;
+}
+#menuBtn:active {
+    background: #7f8c8d;
+}
+#menu {
+    position: relative;
+    padding-top: 44px;
+}
+#settingsBtn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 22px;
+    background: transparent;
+    border: none;
+    cursor:pointer;
+    padding: 6px;
+    line-height: 1;
+    border-radius: 8px;
+}
+#settingsBtn:active {
+    background: #6395c7
+}
+#settings p {
+    font-size: 18px;
+    color: #000000;
+    margin:20px 0 10px;
+}
+
+#login {
+    background: white;
+    padding: 28px 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 100%;
+    max-width: 360px;
+}
+
+#login p {
+    font-size: 16px;
+    color: #000;
+    margin: 12px 0;
+}
+
+#loginName {
+    font-size: 18px;
+    padding: 10px 12px;
+    width: 100%;
+    margin: 8px 0 12px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    text-align: center;
+    outline: none;
+    min-height: 48px;
+}
+
+#loginName:focus {
+    border-color: #4a90e2;
+}
+
+#loginBtn {
+    margin-top: 10px;
+    font-size: 16px;
+    padding: 10px 18px;
+    background: #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    min-height: 44px;
+    width: 100%;
+}
+
+#logoutBtn {
+    background: #95a5a6;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 12px;
+    padding: 6px 10px;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: auto;
+    margin: 0;
+
+}
+
+#loginBtn:active {
+    background: #27ae60;
+}
+
+#logoutBtn:active {
+    background: #7f8c8d;
+}
+
+#loginError {
+    color: #e74c3c;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+#playerInfo {
+    font-weight: bold;
+    color: #2c3e50;
+}
