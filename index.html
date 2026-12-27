@@ -7,8 +7,6 @@
         initial-scale=1.0">
         <title>Математическая игра</title>
         <link rel="stylesheet" href="style.css">
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-        <link rel="preconnect" href="https://xvpjxovcixbxcwgekrxe.supabase.co" crossorigin>
     </head>
     <body>
         <div id="login">
@@ -50,27 +48,24 @@
             <button id="restartBtn">Начать заново</button>
             <button id="menuBtn">В меню</button>
         </div>
-        <script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+            <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDS1U88xMaK1VL5nVOwFyxbqiwN4P64Gas",
+            authDomain: "math-game-f8b74.firebaseapp.com",
+            projectId: "math-game-f8b74",
+            storageBucket: "math-game-f8b74.firebasestorage.app",
+            messagingSenderId: "291777202711",
+            appId: "1:291777202711:web:8cc49358e4a0229033aa52"
+        };
 
-  // Your web app's Firebase configuration
-  const firebaseConfig = {
-    apiKey: "AIzaSyDS1U88xMaK1VL5nVOwFyxbqiwN4P64Gas",
-    authDomain: "math-game-f8b74.firebaseapp.com",
-    projectId: "math-game-f8b74",
-    storageBucket: "math-game-f8b74.firebasestorage.app",
-    messagingSenderId: "291777202711",
-    appId: "1:291777202711:web:8cc49358e4a0229033aa52"
-  };
+        firebase.initializeApp(firebaseConfig);
+        window.db = firebase.firestore();
+    </script>
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-        </script>
-
-
-        <script src="script.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
      </body>
 </html>
