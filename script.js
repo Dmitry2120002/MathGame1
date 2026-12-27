@@ -1,9 +1,3 @@
-const SUPABASE_URL = 'https://rcotmpezwwxsgjymafwq.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_33Imw0iytkpqGRWamt7e7A_ZBw6_K0w';
-
-const supabaseClient = supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-
-
 let score = 0;
 let currentAnswer = 0;
 let timeLeft = 60;
@@ -84,27 +78,18 @@ async function login() {
     loginBtn.textContent = 'Загрузка...';
 
     try {
-        const { data, error } = await supabaseClient
-            .from('players')
-            .select('best_score')
-            .eq('name', name)
-            .maybeSingle();
+        const playerRef = window.db.collection('players').doc(name);
+        const snap = await playerRef.get();
 
-        if (error) throw error;
-
-        if (data) {
-            bestScore = data.best_score;
+        if (snap.exists) {
+            bestScore = snap.data().best_score || 0;
         } else {
-            const { error: insertError } = await supabaseClient
-                .from('players')
-                .insert([{ name: name, best_score: 0 }]);
-
-            if (insertError) throw insertError;
+            await playerRef.set({ best_score: 0 });
             bestScore = 0;
         }
 
         currentPlayer = name;
-        localStorage.setItem('lastPlayer',name);
+        localStorage.setItem('lastPlayer', name);
 
         loginScreen.classList.add('hidden');
         menu.classList.remove('hidden');
@@ -115,6 +100,30 @@ async function login() {
     } finally {
         loginBtn.disabled = false;
         loginBtn.textContent = 'Войти';
+    }
+}
+async function loadPlayerScore(name) {
+    try {
+        const playerRef = window.db.collection('players').doc(name);
+        const snap = await playerRef.get();
+
+        if (snap.exists) {
+            bestScore = snap.data().best_score || 0;
+        } else {
+            await playerRef.set({ best_score: 0 });
+            bestScore = 0;
+        }
+
+        currentPlayer = name;
+
+        loginScreen.classList.add('hidden');
+        menu.classList.remove('hidden');
+        updatePlayerInfo();
+    } catch (e) {
+        console.error('Ошибка автовхода:', e);
+        loginScreen.classList.remove('hidden');
+        menu.classList.add('hidden');
+        loginError.textContent = 'Не удалось загрузить профиль. Введи имя вручную.';
     }
 }
 
@@ -133,7 +142,7 @@ function logout() {
     loginNameInput.value = '';
     loginError.textContent = '';
 
-    localStorage.removeItem('lastPlayer');
+    localStorage.removeItem('lastPlayer'); // важно!
 
     menu.classList.add('hidden');
     settings.classList.add('hidden');
@@ -204,25 +213,24 @@ function generateExample() {
         },1000);
     }
 
-async    function endGame() {
-        isGameOver = true;
-        answerEl.disabled = true;
-        checkBtn.disabled = true;
-        answerEl.blur();
-        let resultText = 'Время вышло! Твой счёт: ' + score;
+async function endGame() {
+    isGameOver = true;
+    answerEl.disabled = true;
+    checkBtn.disabled = true;
+    answerEl.blur();
+
+    let resultText = 'Время вышло! Твой счёт: ' + score;
 
     if (currentPlayer && score > bestScore) {
         bestScore = score;
         updatePlayerInfo();
         resultText = `Новый рекорд! Счёт: ${score}`;
 
-        const { error } = await supabaseClient
-            .from('players')
-            .update({ best_score: bestScore })
-            .eq('name', currentPlayer);
-
-        if (error) {
-            console.error('Ошибка сохранения рекорда:', error);
+        try {
+            const playerRef = window.db.collection('players').doc(currentPlayer);
+            await playerRef.set({ best_score: bestScore }, { merge: true });
+        } catch (e) {
+            console.error('Ошибка сохранения рекорда:', e);
         }
     }
 
@@ -309,9 +317,10 @@ async    function endGame() {
 
     updateSoundButton();
 
-    const savedPlayer =
-    localStorage.getItem('lastPlayer');
-    if (savedPlayer) {
-        loginNameInput.value = savedPlayer;
-        login();
-    }
+    const savedPlayer = localStorage.getItem('lastPlayer');
+if (savedPlayer) {
+    loadPlayerScore(savedPlayer);
+} else {
+    loginScreen.classList.remove('hidden');
+    menu.classList.add('hidden');
+}
