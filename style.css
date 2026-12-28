@@ -1,5 +1,5 @@
 .hidden {
-    display:none;
+    display:none !important;
 }
 * {
     box-sizing: border-box;
@@ -153,27 +153,11 @@ h1 {
     position: relative;
     padding-top: 44px;
 }
-#settingsBtn {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    font-size: 22px;
-    background: transparent;
-    border: none;
-    cursor:pointer;
-    padding: 6px;
-    line-height: 1;
-    border-radius: 8px;
-}
-#settingsBtn:active {
-    background: #6395c7
-}
 #settings p {
     font-size: 18px;
     color: #000000;
     margin:20px 0 10px;
 }
-
 #login {
     background: white;
     padding: 28px 24px;
@@ -218,31 +202,6 @@ h1 {
     min-height: 44px;
     width: 100%;
 }
-
-#logoutBtn {
-    background: #95a5a6;
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    font-size: 12px;
-    padding: 6px 10px;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    width: auto;
-    margin: 0;
-
-}
-
-#loginBtn:active {
-    background: #27ae60;
-}
-
-#logoutBtn:active {
-    background: #7f8c8d;
-}
-
 #loginError {
     color: #e74c3c;
     font-size: 14px;
@@ -252,4 +211,64 @@ h1 {
 #playerInfo {
     font-weight: bold;
     color: #2c3e50;
+}
+#menuDotsBtn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 26px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px 10px;
+    line-height: 1;
+    border-radius: 8px;
+    color: #333;
+}
+
+#menuDotsBtn:active {
+    background: #eef2f6;
+}
+#dropdownMenu {
+    position: absolute;
+    top: 46px;
+    right: 10px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 10;
+    min-width: 160px;
+}
+
+#dropdownMenu button {
+    margin: 0;
+    width: 100%;
+    font-size: 15px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    color: white;
+    min-height: 40px;
+}
+
+#settingsBtn {
+    background: #4889eb;
+}
+
+#settingsBtn:active {
+    background: #000a96;
+}
+
+#logoutBtn {
+    background: #4889eb;
+}
+
+#logoutBtn:active {
+    background: #000a96;
 }

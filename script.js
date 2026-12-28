@@ -34,6 +34,9 @@ const loginError = document.getElementById('loginError');
 const logoutBtn = document.getElementById('logoutBtn');
 const playerInfoEl = document.getElementById('playerInfo');
 
+const menuDotsBtn  = document.getElementById('menuDotsBtn');
+const dropdownMenu = document.getElementById('dropdownMenu');
+
 
 
 
@@ -136,6 +139,8 @@ function updatePlayerInfo() {
 function logout() {
     clearInterval(timerId);
     timerId = null;
+
+    dropdownMenu.classList.add('hidden');
 
     currentPlayer = null;
     bestScore = 0;
@@ -296,6 +301,7 @@ async function endGame() {
         : 'Звук: Выкл';
     }
     function openSettings() {
+        dropdownMenu.classList.add('hidden');
         menu.classList.add('hidden');
         settings.classList.remove('hidden');
         updateSoundButton();
@@ -337,6 +343,21 @@ async function endGame() {
     settingsBackBtn.addEventListener('click',closeSettings);
     soundToggleBtn.addEventListener('click',toggleSound);
     logoutBtn.addEventListener('click',logout);
+
+    menuDotsBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    dropdownMenu.classList.toggle('hidden');
+});
+
+document.addEventListener('click', (e) => {
+    if (
+        !dropdownMenu.classList.contains('hidden') &&
+        !dropdownMenu.contains(e.target) &&
+        e.target !== menuDotsBtn
+    ) {
+        dropdownMenu.classList.add('hidden');
+    }
+});
 
     updateSoundButton();
 
