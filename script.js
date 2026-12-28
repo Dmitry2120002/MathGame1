@@ -37,6 +37,11 @@ const playerInfoEl = document.getElementById('playerInfo');
 const menuDotsBtn  = document.getElementById('menuDotsBtn');
 const dropdownMenu = document.getElementById('dropdownMenu');
 
+const leaderboardScreen  = document.getElementById('leaderboard');
+const leaderboardBtn     = document.getElementById('leaderboardBtn');
+const leaderboardBackBtn = document.getElementById('leaderboardBackBtn');
+const leaderboardList    = document.getElementById('leaderboardList');
+
 
 
 
@@ -310,11 +315,65 @@ async function endGame() {
         settings.classList.add('hidden');
         menu.classList.remove('hidden');
     }
+    function openLeaderboard() {
+    dropdownMenu.classList.add('hidden');
+    menu.classList.add('hidden');
+    leaderboardScreen.classList.remove('hidden');
+    loadLeaderboard();
+}
+
+    function closeLeaderboard() {
+    leaderboardScreen.classList.add('hidden');
+    menu.classList.remove('hidden');
+}
     function toggleSound() {
         soundEnabled = !soundEnabled;
         updateSoundButton();
         if (soundEnabled) playSound(true);
     }
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+async function loadLeaderboard() {
+    if (!leaderboardList) return;
+    leaderboardList.innerHTML = '<li class="empty">Загрузка...</li>';
+
+    try {
+        const snap = await window.db
+            .collection('players')
+            .orderBy('best_score', 'desc')
+            .limit(5)
+            .get();
+
+        const players = [];
+        snap.forEach(doc => {
+            const d = doc.data();
+            players.push({ name: doc.id, score: d.best_score || 0 });
+        });
+
+        if (players.length === 0) {
+            leaderboardList.innerHTML = '<li class="empty">Пока никого нет</li>';
+            return;
+        }
+
+        leaderboardList.innerHTML = players.map(p => {
+            const cls = p.name === currentPlayer ? 'current' : '';
+            return `<li class="${cls}">
+                <span class="lb-name">${escapeHtml(p.name)}</span>
+                <span class="lb-score">${p.score}</span>
+            </li>`;
+        }).join('');
+    } catch (e) {
+        console.error('Ошибка загрузки таблицы лидеров:', e);
+        leaderboardList.innerHTML = '<li class="empty">Не удалось загрузить</li>';
+    }
+}
+
+
 
 
     loginBtn.addEventListener('click',login);
@@ -358,6 +417,8 @@ document.addEventListener('click', (e) => {
         dropdownMenu.classList.add('hidden');
     }
 });
+    leaderboardBtn.addEventListener('click', openLeaderboard);
+    leaderboardBackBtn.addEventListener('click', closeLeaderboard);
 
     updateSoundButton();
 

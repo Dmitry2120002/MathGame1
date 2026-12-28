@@ -17,7 +17,8 @@ body {
 }
 #game,
 #menu,
-#settings {
+#settings
+#leaderboard {
     background: white;
     padding: 28px 24px;
     border-radius: 12px;
@@ -271,4 +272,70 @@ h1 {
 
 #logoutBtn:active {
     background: #000a96;
+}
+#leaderboardBtn {
+    background: #4889eb;
+}
+#leaderboardBtn:active {
+    background: #000a96;
+}
+#leaderboardBackBtn {
+    margin-top: 16px;
+    font-size: 16px;
+    padding: 10px 18px;
+    background : #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    min-height: 44px;
+    width: 100%
+}
+#leaderboardBackBtn:active {
+    background: #000000
+}
+
+#leaderboardList {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+}
+
+#leaderboardList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #000000;
+    margin-bottom: 6px;
+}
+
+#leaderboardList li:nth-child(1) { background: #f8c419; font-weight: bold; }
+#leaderboardList li:nth-child(2) { background: #8f8f8f; }
+#leaderboardList li:nth-child(3) { background: #663500; }
+
+#leaderboardList li.current {
+    outline: 2px solid #4a90e2;
+}
+
+#leaderboardList li.empty {
+    display: block;
+    text-align: center;
+    color: #888;
+    font-style: italic;
+    background: transparent;
+}
+
+.lb-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 190px;
+}
+
+.lb-score {
+    font-weight: bold;
+    color: #4a90e2;
 }
