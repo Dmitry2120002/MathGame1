@@ -152,24 +152,45 @@ function logout() {
     answerEl.blur();
 }
 
-function generateExample() {
-    let a = Math.floor(Math.random()* 20) + 1;
-    let b = Math.floor(Math.random()* 20) + 1;
-    const op = Math.random() < 0.5 ? '+' : '-';
-    let result;
-    if ( op === '+') {
-        result = a + b;
-                     }
-                     else {
-                        if (a < b) [a , b] = [b , a];
-                        result = a - b;
-                     }
+const HARD_MODE_SCORE = 5; // с какого счёта включаются × и ÷
 
-                     exampleEl.textContent = `${a} ${op} ${b} = ?`;
-                     currentAnswer = result;
-                     answerEl.value = '';
-                     answerEl.focus();
-                }
+function generateExample() {
+    let a, b, op, result;
+
+    if (score >= HARD_MODE_SCORE) {
+        // Сложный режим: умножение или деление
+        op = Math.random() < 0.5 ? '×' : '÷';
+
+        if (op === '×') {
+            a = Math.floor(Math.random() * 9) + 2; // 2..10
+            b = Math.floor(Math.random() * 9) + 2; // 2..10
+            result = a * b;
+        } else {
+            b = Math.floor(Math.random() * 9) + 2;      // делитель 2..10
+            result = Math.floor(Math.random() * 9) + 2; // частное 2..10
+            a = b * result;                             // делимое (всегда целое)
+        }
+    } else {
+        // Простой режим: плюс или минус, числа 1..20
+        a = Math.floor(Math.random() * 20) + 1;
+        b = Math.floor(Math.random() * 20) + 1;
+        op = Math.random() < 0.5 ? '+' : '-';
+
+        if (op === '+') {
+            result = a + b;
+        } else {
+            if (a < b) [a, b] = [b, a];
+            result = a - b;
+        }
+    }
+
+    exampleEl.textContent = `${a} ${op} ${b} = ?`;
+    currentAnswer = result;
+
+    answerEl.value = '';
+    answerEl.defaultValue = '';
+    if (!isGameOver) answerEl.focus();
+}
 
                 function checkAnswer() {
                     if (isGameOver) return;
