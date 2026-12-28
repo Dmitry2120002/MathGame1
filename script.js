@@ -152,29 +152,23 @@ function logout() {
     answerEl.blur();
 }
 
-const HARD_MODE_SCORE = 5; // с какого счёта включаются × и ÷
+const HARD_MODE_SCORE = 5; // с какого счёта включается сложный режим
 
 function generateExample() {
     let a, b, op, result;
 
     if (score >= HARD_MODE_SCORE) {
-        // Сложный режим: умножение или деление
-        op = Math.random() < 0.5 ? '×' : '÷';
-
-        if (op === '×') {
-            a = Math.floor(Math.random() * 9) + 2; // 2..10
-            b = Math.floor(Math.random() * 9) + 2; // 2..10
-            result = a * b;
-        } else {
-            b = Math.floor(Math.random() * 9) + 2;      // делитель 2..10
-            result = Math.floor(Math.random() * 9) + 2; // частное 2..10
-            a = b * result;                             // делимое (всегда целое)
-        }
+        // Сложный режим: 50% на +/-, 50% на ×/÷
+        const ops = ['+', '-', '×', '÷'];
+        op = ops[Math.floor(Math.random() * ops.length)];
     } else {
-        // Простой режим: плюс или минус, числа 1..20
+        // Простой режим: только + или -
+        op = Math.random() < 0.5 ? '+' : '-';
+    }
+
+    if (op === '+' || op === '-') {
         a = Math.floor(Math.random() * 20) + 1;
         b = Math.floor(Math.random() * 20) + 1;
-        op = Math.random() < 0.5 ? '+' : '-';
 
         if (op === '+') {
             result = a + b;
@@ -182,6 +176,14 @@ function generateExample() {
             if (a < b) [a, b] = [b, a];
             result = a - b;
         }
+    } else if (op === '×') {
+        a = Math.floor(Math.random() * 9) + 2; // 2..10
+        b = Math.floor(Math.random() * 9) + 2; // 2..10
+        result = a * b;
+    } else { // '÷'
+        b = Math.floor(Math.random() * 9) + 2;      // делитель 2..10
+        result = Math.floor(Math.random() * 9) + 2; // ответ 2..10
+        a = b * result;                             // делимое (всегда целое)
     }
 
     exampleEl.textContent = `${a} ${op} ${b} = ?`;
